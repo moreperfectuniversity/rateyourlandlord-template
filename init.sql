@@ -33,7 +33,7 @@ CREATE TABLE IF NOT EXISTS public.reviews (
   user_id uuid,
   landlord_rating integer NOT NULL CHECK (landlord_rating >= 1 AND landlord_rating <= 5),
   building_rating integer NOT NULL CHECK (building_rating >= 1 AND building_rating <= 5),
-  beds integer CHECK (beds >= 0),
+  bedrooms integer CHECK (bedrooms >= 0),
   comment text NOT NULL,
   tags text[] DEFAULT '{}'::text[], 
   rent_amount numeric,
@@ -192,7 +192,7 @@ ON CONFLICT (id) DO NOTHING;
 -- Set sequence value to avoid collision with manual inserts
 SELECT setval('landlords_id_seq', COALESCE((SELECT MAX(id)+1 FROM public.landlords), 1), false);
 
-INSERT INTO public.reviews (id, landlord_id, landlord_rating, building_rating, beds, comment, tags, would_rent_again, rent_amount, property_address, verification_status, created_at, updated_at) OVERRIDING SYSTEM VALUE VALUES
+INSERT INTO public.reviews (id, landlord_id, landlord_rating, building_rating, bedrooms, comment, tags, would_rent_again, rent_amount, property_address, verification_status, created_at, updated_at) OVERRIDING SYSTEM VALUE VALUES
   (1, 1, 2, 2, 1, 'Fake review', ARRAY['So Many Bugs', 'Mold'], false, 1200, '123 Forbes Ave', 'unverified', '2023-07-10 12:00:00+00', '2023-07-10 12:00:00+00'),
   (2, 1, 3, 3, 5, 'Fake review', ARRAY['Peeling Paint', 'Pet Friendly'], true, 1350, '123 Forbes Ave', 'verified', '2023-09-22 12:00:00+00', '2023-09-22 12:00:00+00'),
   (3, 1, 1, 1, 0, 'Fake review', ARRAY['Peeling Paint', 'Pet Friendly'], false, NULL, '466 Fifth Avet', 'pending', '2023-06-05 12:00:00+00', '2023-06-05 12:00:00+00')
